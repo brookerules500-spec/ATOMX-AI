@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATOMX AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#080b12;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:65px;
+ display:flex;
+ align-items:center;
+ padding:0 20px;
+ border-bottom:1px solid #17243b;
+ color:#29a8ff;
+ font-size:23px;
+ font-weight:bold;
+}
+main{
+ max-width:800px;
+ margin:auto;
+ padding:25px 18px;
+}
+.welcome{
+ text-align:center;
+ margin-top:15vh;
+}
+h1{
+ font-size:38px;
+ color:#36aaff;
+}
+.welcome p{color:#9caac0}
+.chat{
+ margin-top:35px;
+ display:flex;
+ gap:10px;
+}
+input{
+ flex:1;
+ min-width:0;
+ padding:16px;
+ border:1px solid #24466b;
+ border-radius:12px;
+ background:#111a29;
+ color:white;
+ font-size:16px;
+ outline:none;
+}
+button{
+ background:#168de0;
+ border:0;
+ color:white;
+ padding:0 20px;
+ border-radius:12px;
+ font-weight:bold;
+}
+.note{
+ text-align:center;
+ color:#718096;
+ font-size:12px;
+ margin-top:18px;
+}
+#messages{margin-top:30px}
+.message{
+ padding:15px;
+ margin:12px 0;
+ border-radius:12px;
+ background:#111a29;
+ line-height:1.6;
+ overflow-wrap:anywhere;
+}
+</style>
+</head>
+<body>
+<header>⚡ ATOMX AI</header>
+<main>
+<section class="welcome" id="welcome">
+<h1>ATOMX AI</h1>
+<p>Yapay zekâ dünyasına hoş geldin.</p>
+<p>Bugün sana nasıl yardımcı olabilirim?</p>
+</section>
+<div id="messages"></div>
+<div class="chat">
+<input id="question" placeholder="Bir mesaj yaz...">
+<button onclick="sendMessage()">Gönder</button>
+</div>
+<p class="note">ATOMX AI • Yapay zekâ asistanı</p>
+</main>
+<script>
+function sendMessage(){
+ const input=document.getElementById("question");
+ const value=input.value.trim();
+ if(!value)return;
+ document.getElementById("welcome").style.display="none";
+ const messages=document.getElementById("messages");
+ const message=document.createElement("div");
+ message.className="message";
+ message.textContent="Sen: "+value;
+ messages.appendChild(message);
+ input.value="";
+}
+</script>
+</body>
+</html>
